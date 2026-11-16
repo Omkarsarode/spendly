@@ -93,4 +93,68 @@
     </div>
 </section>
 
+<div class="modal" id="how-it-works-modal" role="dialog" aria-modal="true" aria-labelledby="how-it-works-title" hidden>
+    <div class="modal-dialog">
+        <button type="button" class="modal-close" aria-label="Close" data-modal-close>&times;</button>
+        <h2 class="modal-title" id="how-it-works-title">How Spendly works</h2>
+        <p class="modal-lead">Get a clear picture of your spending in three simple steps.</p>
+        <ol class="modal-steps">
+            <li class="modal-step">
+                <span class="modal-step-num">1</span>
+                <div>
+                    <h3>Log your expenses</h3>
+                    <p>Add an expense in seconds with a category, amount, date and a short note.</p>
+                </div>
+            </li>
+            <li class="modal-step">
+                <span class="modal-step-num">2</span>
+                <div>
+                    <h3>Spot your patterns</h3>
+                    <p>See category breakdowns and monthly summaries to understand where your money goes.</p>
+                </div>
+            </li>
+            <li class="modal-step">
+                <span class="modal-step-num">3</span>
+                <div>
+                    <h3>Stay on budget</h3>
+                    <p>Filter by any time period and keep an eye on what is left to spend.</p>
+                </div>
+            </li>
+        </ol>
+        <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        var modal = document.getElementById('how-it-works-modal');
+        var openBtn = document.getElementById('how-it-works-btn');
+        if (!modal || !openBtn) return;
+
+        function open() {
+            modal.hidden = false;
+            modal.classList.add('is-open');
+            document.body.classList.add('modal-open');
+            modal.querySelector('[data-modal-close]').focus();
+        }
+
+        function close() {
+            modal.classList.remove('is-open');
+            modal.hidden = true;
+            document.body.classList.remove('modal-open');
+            openBtn.focus();
+        }
+
+        openBtn.addEventListener('click', open);
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal || e.target.hasAttribute('data-modal-close')) close();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
+        });
+    })();
+</script>
 {% endblock %}
