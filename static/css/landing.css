@@ -1,0 +1,285 @@
+/* ------------------------------------------------------------------ */
+/* Landing page — hero redesign + "how it works" modal                 */
+/* Loaded after style.css via the head block in landing.html           */
+/* ------------------------------------------------------------------ */
+
+:root {
+    --hero-green: #3f9a73;
+    --hero-green-soft: #e6f4ee;
+    --hero-green-border: #bfe3d2;
+    --hero-red: #d0453a;
+}
+
+.hero {
+    display: block;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 4.5rem 2rem 5rem;
+    text-align: center;
+}
+
+.hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--hero-green-soft);
+    border: 1px solid var(--hero-green-border);
+    color: #2c6b52;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    padding: 0.5rem 1.4rem;
+    border-radius: 999px;
+    margin-bottom: 2.75rem;
+}
+
+.hero-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--hero-green);
+}
+
+.hero-title {
+    font-family: var(--font-body);
+    font-size: clamp(2.5rem, 7vw, 4.4rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+}
+
+.hero-title-accent {
+    display: block;
+    color: var(--hero-green);
+}
+
+.hero-subtitle {
+    font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+    line-height: 1.75;
+    color: var(--ink-muted);
+    max-width: 700px;
+    margin: 0 auto 3rem;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 4.5rem;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.2;
+    padding: 1.15rem 2.4rem;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.hero-btn:hover { background: var(--ink-soft); transform: translateY(-1px); }
+
+/* Dashboard preview ------------------------------------------------- */
+
+.hero-visual { display: block; width: 100%; }
+
+.dash {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1.4rem 1.4rem 1.4rem;
+    text-align: left;
+}
+
+.dash-dots {
+    display: flex;
+    gap: 0.55rem;
+    margin: 0.1rem 0 1.2rem 0.1rem;
+}
+
+.dash-dots span {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.dash-dots span:nth-child(1) { background: #e59a9a; }
+.dash-dots span:nth-child(2) { background: #efc77a; }
+.dash-dots span:nth-child(3) { background: #a9dccb; }
+
+.dash-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+    margin-bottom: 1.1rem;
+}
+
+.dash-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.dash-stat { padding: 1.35rem 1.4rem 1.25rem; }
+
+.dash-stat-label {
+    font-size: 0.95rem;
+    color: var(--ink-faint);
+    margin-bottom: 0.6rem;
+}
+
+.dash-stat-value {
+    font-size: 1.9rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+}
+
+.dash-stat-note { font-size: 0.95rem; color: var(--ink-faint); }
+.dash-stat-note.is-up { color: var(--hero-red); }
+.dash-stat-note.is-good { color: var(--hero-green); }
+
+.dash-bars {
+    padding: 1.2rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+}
+
+.dash-bar-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    gap: 1.1rem;
+}
+
+.dash-bar-label {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    text-align: right;
+}
+
+.dash-bar-track {
+    height: 13px;
+    background: #eeece6;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.dash-bar-fill { height: 100%; border-radius: 999px; }
+.dash-bar-fill.is-food { width: 72%; background: #e5a444; }
+.dash-bar-fill.is-travel { width: 48%; background: #4a86d6; }
+.dash-bar-fill.is-bills { width: 38%; background: #7e72d1; }
+
+@media (max-width: 700px) {
+    .hero { padding: 3rem 1.25rem 3.5rem; }
+    .hero-actions { margin-bottom: 3rem; }
+    .dash-stats { grid-template-columns: 1fr; }
+    .dash-bar-row { grid-template-columns: 60px 1fr; gap: 0.75rem; }
+}
+
+/* ------------------------------------------------------------------ */
+/* "How it works" modal                                                */
+/* ------------------------------------------------------------------ */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(15, 15, 15, 0.55);
+}
+
+.modal.is-open { display: flex; }
+
+.modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--paper-card);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--paper-warm);
+    color: var(--ink-soft);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close:hover { background: var(--border); }
+
+.modal-title {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+}
+
+.modal-lead {
+    color: var(--ink-muted);
+    margin-bottom: 1.75rem;
+}
+
+.modal-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    padding: 0;
+}
+
+.modal-step { display: flex; gap: 1rem; }
+
+.modal-step-num {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--hero-green-soft);
+    color: var(--hero-green);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-step h3 { font-size: 1rem; color: var(--ink); margin-bottom: 0.2rem; }
+.modal-step p { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.6; }
+
+body.modal-open { overflow: hidden; }
