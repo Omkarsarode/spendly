@@ -1,13 +1,51 @@
 import os
+from datetime import datetime
 
 from flask import Flask, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
-from database.db import create_user, get_db, get_user_by_email, init_db, seed_db
+from database.db import (
+    create_user,
+    get_category_totals,
+    get_db,
+    get_expense_summary,
+    get_recent_expenses,
+    get_user_by_email,
+    get_user_by_id,
+    init_db,
+    seed_db,
+)
 
 app = Flask(__name__)
 # Development-only fallback; set SECRET_KEY in the environment for any real deployment.
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-insecure-secret-key")
+
+
+@app.template_filter("inr")
+def inr(value):
+    """Format a number as rupees with Indian digit grouping, e.g. ₹1,23,456.00."""
+    amount = f"{abs(value or 0):.2f}"
+    whole, fraction = amount.split(".")
+    if len(whole) > 3:
+        head, tail = whole[:-3], whole[-3:]
+        groups = []
+        while len(head) > 2:
+            groups.insert(0, head[-2:])
+            head = head[:-2]
+        if head:
+            groups.insert(0, head)
+        whole = ",".join(groups + [tail])
+    sign = "-" if (value or 0) < 0 else ""
+    return f"{sign}₹{whole}.{fraction}"
+
+
+@app.template_filter("datefmt")
+def datefmt(value):
+    """Format a 'YYYY-MM-DD ...' string as '11 Dec 2026'; blank-safe."""
+    try:
+        return datetime.strptime(value[:10], "%Y-%m-%d").strftime("%d %b %Y")
+    except (TypeError, ValueError):
+        return "—"
 
 with app.app_context():
     init_db()
@@ -58,7 +96,7 @@ def register():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if session.get("user_id"):
-        return redirect(url_for("landing"))
+        return redirect(url_for("profile"))
 
     if request.method != "POST":
         return render_template("login.html")
@@ -74,13 +112,35 @@ def login():
 
     session.clear()
     session["user_id"] = user["id"]
-    return redirect(url_for("landing"))
+    return redirect(url_for("profile"))
 
 
 @app.route("/logout")
 def logout():
     session.clear()
     return redirect(url_for("landing"))
+
+
+@app.route("/profile")
+def profile():
+    user_id = session.get("user_id")
+    if not user_id:
+        return redirect(url_for("login"))
+
+    user = get_user_by_id(user_id)
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    categories = get_category_totals(user_id)
+    return render_template(
+        "profile.html",
+        user=user,
+        summary=get_expense_summary(user_id),
+        categories=categories,
+        top_category=categories[0] if categories else None,
+        recent_expenses=get_recent_expenses(user_id),
+    )
 
 
 @app.route("/terms")
@@ -96,11 +156,6 @@ def privacy():
 # ------------------------------------------------------------------ #
 # Placeholder routes — students will implement these                  #
 # ------------------------------------------------------------------ #
-
-@app.route("/profile")
-def profile():
-    return "Profile page — coming in Step 4"
-
 
 @app.route("/expenses/add")
 def add_expense():
