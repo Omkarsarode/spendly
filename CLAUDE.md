@@ -6,14 +6,15 @@ Architecture
 spendly/
 ├── app.py              # All routes — single file, no blueprints
 ├── database/
-│   └── db.py           # SQLite helpers: get_db(), init_db(), seed_db(), create_user(), get_user_by_email()
+│   └── db.py           # SQLite helpers: get_db(), init_db(), seed_db(), create_user(), get_user_by_email(), get_user_by_id(), get_expense_summary(), get_category_totals(), get_recent_expenses()
 ├── templates/
 │   ├── base.html       # Shared layout — all templates must extend this
 │   └── *.html          # One template per page
 ├── static/
 │   ├── css/
 │   │   ├── style.css       # Global styles
-│   │   └── landing.css     # Landing-page-only styles
+│   │   ├── landing.css     # Landing-page-only styles
+│   │   └── profile.css     # Profile-page-only styles
 │   └── js/
 │       └── main.js         # Vanilla JS only
 └── requirements.txt
@@ -66,9 +67,9 @@ GET /	Implemented — renders landing.html
 GET /register	Implemented — renders register.html
 POST /register	Implemented — creates a user, redirects to /login
 GET /login	Implemented — renders login.html
-POST /login	Implemented — verifies credentials, sets session, redirects to /
+POST /login	Implemented — verifies credentials, sets session, redirects to /profile
 GET /logout	Implemented — clears session, redirects to /
-GET /profile	Stub — Step 4
+GET /profile	Implemented — renders profile.html, login required
 GET /expenses/add	Stub — Step 7
 GET /expenses/<id>/edit	Stub — Step 8
 GET /expenses/<id>/delete	Stub — Step 9

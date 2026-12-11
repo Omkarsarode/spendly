@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — Spendly{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+
+    <section class="profile-header">
+        <div class="profile-avatar" aria-hidden="true">{{ user["name"][0]|upper }}</div>
+        <div class="profile-identity">
+            <h1 class="profile-name">{{ user["name"] }}</h1>
+            <p class="profile-email">{{ user["email"] }}</p>
+            <p class="profile-since">Member since {{ user["created_at"]|datefmt }}</p>
+        </div>
+    </section>
+
+    <section class="stat-grid">
+        <div class="stat-card">
+            <span class="stat-label">Total spent</span>
+            <span class="stat-value">{{ summary["total"]|inr }}</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Expenses</span>
+            <span class="stat-value">{{ summary["count"] }}</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Top category</span>
+            <span class="stat-value">{{ top_category["category"] if top_category else "—" }}</span>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Spending by category</h2>
+        {% if categories %}
+        <ul class="cat-list">
+            {% for c in categories %}
+            <li class="cat-row">
+                <span class="cat-name">{{ c["category"] }}</span>
+                <progress class="cat-bar" max="{{ summary['total'] }}" value="{{ c['total'] }}"></progress>
+                <span class="cat-amount">{{ c["total"]|inr }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-state">No spending yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Recent expenses</h2>
+        {% if recent_expenses %}
+        <table class="expense-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th class="num">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in recent_expenses %}
+                <tr>
+                    <td data-label="Date">{{ e["date"]|datefmt }}</td>
+                    <td data-label="Description">{{ e["description"] or "—" }}</td>
+                    <td data-label="Category"><span class="badge">{{ e["category"] }}</span></td>
+                    <td data-label="Amount" class="num">{{ e["amount"]|inr }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-state">No expenses yet.</p>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}

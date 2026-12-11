@@ -15,7 +15,7 @@ def test_get_login_renders_empty_form(client):
 def test_valid_login_redirects_and_shows_sign_out(client):
     response = login(client, **DEMO)
     assert response.status_code == 302
-    assert response.headers["Location"] == "/"
+    assert response.headers["Location"] == "/profile"
     page = client.get("/").data
     assert b"Sign out" in page
     assert b"Get started" not in page
@@ -93,4 +93,4 @@ def test_registered_user_can_log_in(client):
     )
     response = login(client, email="new@example.com", password="password123")
     assert response.status_code == 302
-    assert response.headers["Location"] == "/"
+    assert response.headers["Location"] == "/profile"
