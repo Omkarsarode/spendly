@@ -11,7 +11,7 @@ Run git status and check for uncommitted, unstaged, or untracked files. If any e
 Step 2 — Parse the arguments
 From $ARGUMENTS extract:
 
-step_number — zero-padded to 2 digits: 2 → 02, 11 → 11
+destep_number — zero-padded to 2 digits: 2 → 02, 11 → 11
 
 feature_title — human readable title in Title Case
 
