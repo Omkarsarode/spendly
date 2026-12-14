@@ -154,6 +154,21 @@
     font-size: 0.8125rem;
 }
 
+/* Date filter */
+.profile-page .auth-error { margin-bottom: 0; }
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.filter-form .form-group {
+    flex: 1 1 10rem;
+    margin-bottom: 0;
+}
+
 /* Narrow screens */
 @media (max-width: 640px) {
     .profile-header { flex-direction: column; align-items: flex-start; }
@@ -189,4 +204,9 @@
         color: var(--ink-muted);
         text-align: left;
     }
+
+    .filter-form { flex-direction: column; align-items: stretch; }
+    .filter-form .form-group { flex: none; }
+    .filter-form .btn-primary,
+    .filter-form .btn-ghost { text-align: center; }
 }
