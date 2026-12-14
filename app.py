@@ -1,5 +1,5 @@
 import os
-from datetime import datetime
+from datetime import date, datetime
 
 from flask import Flask, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
@@ -46,6 +46,21 @@ def datefmt(value):
         return datetime.strptime(value[:10], "%Y-%m-%d").strftime("%d %b %Y")
     except (TypeError, ValueError):
         return "—"
+
+
+def parse_date_range(raw_from, raw_to):
+    """Return (date_from, date_to, error); blank means no limit."""
+    try:
+        for value in (raw_from, raw_to):
+            # Round-trip rejects other ISO spellings such as 20260101.
+            if value and date.fromisoformat(value).isoformat() != value:
+                raise ValueError
+    except ValueError:
+        return None, None, "Enter dates as YYYY-MM-DD."
+    if raw_from and raw_to and raw_from > raw_to:
+        return None, None, '"From" date must be on or before "To" date.'
+    return raw_from or None, raw_to or None, None
+
 
 with app.app_context():
     init_db()
@@ -132,15 +147,25 @@ def profile():
         session.clear()
         return redirect(url_for("login"))
 
-    categories = get_category_totals(user_id)
+    raw_from = request.args.get("from", "")
+    raw_to = request.args.get("to", "")
+    date_from, date_to, error = parse_date_range(raw_from, raw_to)
+
+    categories = get_category_totals(user_id, date_from, date_to)
     return render_template(
         "profile.html",
         user=user,
-        summary=get_expense_summary(user_id),
+        summary=get_expense_summary(user_id, date_from, date_to),
         categories=categories,
         top_category=categories[0] if categories else None,
-        recent_expenses=get_recent_expenses(user_id),
-    )
+        recent_expenses=get_recent_expenses(
+            user_id, date_from=date_from, date_to=date_to
+        ),
+        date_from=raw_from,
+        date_to=raw_to,
+        error=error,
+        is_filtered=bool(date_from or date_to),
+    ), 400 if error else 200
 
 
 @app.route("/terms")

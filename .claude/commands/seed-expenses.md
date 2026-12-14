@@ -1,6 +1,9 @@
-description	Seed realistic dummy expenses for a specific user
-argument-hint	<user_id> <count> <months>
-allowed-tools	Read, Bash(python3:*)
+---
+description: Seed realistic dummy expenses for a specific user
+argument-hint: <user_id> <count> <months>
+allowed-tools: Read, Bash(python3:*)
+---
+
 Read database/db.py to understand the expenses table schema, the db connection pattern, and the database file name.
 
 User input: $ARGUMENTS
